@@ -33,6 +33,7 @@ Exit codes: `0` all passed, `1` failures found, `2` execution error.
 ## Docs
 
 - [Requirements (Japanese)](docs/requirements.md)
+- [Design for the first release (Japanese)](docs/design.md)
 
 ## License
 

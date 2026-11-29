@@ -63,14 +63,14 @@ MVPのチェックは次の12項目。各項目は「合格・警告・不合格
 
 | ID | 優先度 | チェック内容 | 不合格の条件 | 重大度 |
 | --- | --- | --- | --- | --- |
-| A01 | P1 | 未認証アクセスに401を返す | 401以外（200で動作してしまう等） | 高 |
-| A02 | P1 | `WWW-Authenticate`に`resource_metadata`を含む | ヘッダーがない、またはURLが取れない | 中 |
+| A01 | P1 | 未認証アクセスに401を返す（2026-07-28版は`server/discover`を送る。2xxなら`tools/list`を1回だけ送って確かめる） | 401以外（200で動作してしまう等） | 高 |
+| A02 | P1 | `WWW-Authenticate`に`resource_metadata`を含む | `WWW-Authenticate`や`Bearer`のchallengeがない、またはURLとして読めない。`resource_metadata`がなくwell-knownで取れる場合は警告（どちらでも取れない場合はA03が不合格にする） | 中 |
 | A03 | P1 | Protected Resource Metadata（RFC 9728）を取得できる | ヘッダー経由もwell-known経由も取れない | 高 |
 | A04 | P1 | メタデータに`authorization_servers`が1つ以上ある | 空、または未定義 | 高 |
-| A05 | P1 | `resource`がサーバーの正規URIと一致する | スキーム、ホスト、パスの不一致 | 高 |
+| A05 | P1 | `resource`がサーバーの正規URIと一致する | スキーム、ホスト、ポート、パスの不一致。違いが大文字小文字か末尾のスラッシュだけなら警告 | 高 |
 | A10 | P1 | すべてのエンドポイントがHTTPS | HTTPのエンドポイントがある（localhostを除く） | 高 |
-| A11 | P1 | でたらめなBearerトークンを拒否する | 401以外、または`error="invalid_token"`がない | 高 |
-| A12 | P1 | スコープ不足時の作法：`WWW-Authenticate`に`scope`を含む | `scope`がなく、必要なスコープが分からない | 中 |
+| A11 | P1 | でたらめなBearerトークンを拒否する | 401以外（高）。401だが`error="invalid_token"`がない場合は警告（中） | 高 |
+| A12 | P1 | 401の`WWW-Authenticate`に`scope`を含む（403 `insufficient_scope`の確認は将来の動的検査（B）に回す） | `scope`がない、または`offline_access`を含む（どちらも警告） | 中 |
 | A06 | P2 | 認可サーバーのメタデータ（RFC 8414 / OIDC Discovery）を取得できる | どちらの場所からも取れない | 高 |
 | A07 | P2 | `code_challenge_methods_supported`に`S256`がある | 項目がない、または`plain`のみ | 高 |
 | A08 | P2 | クライアント登録でCIMDに対応している | DCRのみ対応（非推奨）、またはどちらもなし | 中 |
